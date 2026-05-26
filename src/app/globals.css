@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+/* ----------------------------------------------------------------------------
+   Dark-only theme. There is no light mode and no theme toggle by design.
+   Semantic tokens below approximate the original portfolio palette.
+---------------------------------------------------------------------------- */
+@theme {
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-departure: var(--font-departure-mono), ui-monospace, monospace;
+
+  --breakpoint-xs: 30rem;
+
+  /* base surfaces */
+  --color-background: oklch(0.16 0.004 286);
+  --color-foreground: oklch(0.97 0.002 286);
+  --color-muted: oklch(0.24 0.005 286);
+  --color-muted-foreground: oklch(0.72 0.01 286);
+  --color-accent: oklch(0.27 0.006 286);
+  --color-accent-foreground: oklch(0.97 0.002 286);
+  --color-border: oklch(0.3 0.006 286);
+  --color-ring: oklch(0.55 0.02 286);
+  --color-destructive: oklch(0.6 0.21 25);
+
+  /* accent palettes used by tags & project cards */
+  --color-haze-200: oklch(0.9 0.04 250);
+  --color-haze-400: oklch(0.7 0.12 250);
+  --color-haze-500: oklch(0.6 0.14 250);
+  --color-haze-700: oklch(0.45 0.13 255);
+  --color-haze-900: oklch(0.3 0.09 260);
+
+  --color-tasman-200: oklch(0.9 0.05 160);
+  --color-tasman-600: oklch(0.5 0.1 165);
+
+  --color-pink-200: oklch(0.9 0.05 350);
+  --color-pink-400: oklch(0.74 0.14 350);
+  --color-pink-700: oklch(0.5 0.17 355);
+  --color-pink-900: oklch(0.35 0.13 358);
+}
+
+/* Combined hover + focus-visible variant used throughout the markup. */
+@custom-variant hocus (&:hover, &:focus-visible);
+
+:root {
+  color-scheme: dark;
+}
+
+* {
+  border-color: var(--color-border);
+}
+
+html {
+  background: var(--color-background);
+}
+
+body {
+  background: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-sans);
+  min-height: 100dvh;
+}
+
+/* Smooth shadow/ring transitions on the project cards. */
+.transition-shadows {
+  transition-property: box-shadow, border-color;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
