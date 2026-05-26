@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import styles from "./WelcomeAnimation.module.css";
 
-const VISIBLE_MS = 5000; // intro stays on screen for 5s
+const VISIBLE_MS = 4000; // intro stays on screen for 5s
 const FADE_MS = 500; // matches the opacity transition duration
 
 function formatTime(date: Date) {
@@ -22,10 +22,13 @@ export default function WelcomeAnimation({
 }) {
   const [visible, setVisible] = useState(true);
   const [fading, setFading] = useState(false);
-  const [time, setTime] = useState(() => formatTime(new Date()));
+  // Empty on the server and the first client render so SSR markup matches;
+  // the real time is filled in client-side via the effect below.
+  const [time, setTime] = useState("");
 
   // Live clock for the destination overlay.
   useEffect(() => {
+    setTime(formatTime(new Date()));
     const id = setInterval(() => setTime(formatTime(new Date())), 1000);
     return () => clearInterval(id);
   }, []);

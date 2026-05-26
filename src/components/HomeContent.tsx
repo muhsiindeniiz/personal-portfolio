@@ -45,9 +45,12 @@ export default function HomeContent() {
           About
         </h2>
         <div className="prose flex max-w-lg flex-col gap-2.5 text-balance text-muted-foreground prose-p:my-0">
-          <p>Hey, I&apos;m a software engineer based in Turkey.</p>
           <p>
-            I&apos;ve been building products for 10 years — 8 with{" "}
+            Hey — I&apos;m Muhsin, a software engineer who ships products
+            end-to-end.
+          </p>
+          <p>
+            10 years building for the web, the last 2 on mobile — across{" "}
             <span className="rounded border border-foreground/5 bg-haze-200/90 px-1.5 py-[3px] align-baseline text-sm text-muted-foreground dark:bg-haze-700/20">
               React / Next.js
             </span>{" "}
@@ -56,33 +59,34 @@ export default function HomeContent() {
             </span>{" "}
             <span className="rounded border border-foreground/5 bg-pink-200/90 px-1.5 py-[3px] align-baseline text-sm text-muted-foreground dark:bg-pink-700/20">
               AI Products
-            </span>{" "}
-            — from enterprise teams to fast-growing startups, owning everything
-            from zero-to-launch to scaling.
+            </span>
+            .
           </p>
           <p>
-            As founding engineer at Troy AI, I shipped the reservation CRM solo
-            in 3 months (
+            At Troy AI I single-handedly built the web front-end for the
+            reservation CRM in 3 months — it raised{" "}
             <span className="font-medium text-foreground/80">$250K</span> seed
-            after launch); it later pivoted into A1Mobile and raised{" "}
-            <span className="font-medium text-foreground/80">$10M</span>. I built
-            the Madlen LMS now used by{" "}
-            <span className="font-medium text-foreground/80">70K+ students</span>{" "}
-            and <span className="font-medium text-foreground/80">4K+ teachers</span>,
-            and helped build Imperum, an AI security agent that runs a
-            company&apos;s SecOps in place of a full cyber team.
+            after launch.
           </p>
           <p>
-            Today I lead the web &amp; mobile apps at Apilex, a legal-tech
-            platform trusted by{" "}
+            The product pivoted into A1 Mobile, where I owned the front-end
+            architecture as founding engineer; 1.5 years later it raised{" "}
+            <span className="font-medium text-foreground/80">$10M</span>.
+          </p>
+          <p>
+            After that, I built the Madlen LMS (
+            <span className="font-medium text-foreground/80">70K+ students</span>,{" "}
+            <span className="font-medium text-foreground/80">4K+ teachers</span>)
+            and Imperum&apos;s autonomous AI-powered security operations. Today I
+            build the web &amp; mobile apps for Apilex — a legal-tech platform
+            trusted by{" "}
             <span className="font-medium text-foreground/80">
               3,500+ lawyers
             </span>
             .
           </p>
           <p>
-            When I&apos;m not building products, I enjoy ✍️ writing, ☕ good
-            coffee, and 🌅 long evening walks.
+            Off the clock: ✍️ writing, ☕ coffee, and 🌅 long evening walks.
           </p>
         </div>
       </section>
