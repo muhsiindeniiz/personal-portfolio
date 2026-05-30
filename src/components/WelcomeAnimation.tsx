@@ -99,11 +99,17 @@ export default function WelcomeAnimation({
         </div>
 
         <div className={styles.grain} />
+        <div className={styles.grain2} />
         <div className={styles.light} />
         <div className={styles.circularLight} />
         <div className={styles.artifactTop} />
         <div className={styles.circularLightArtifact} />
         <div className={styles.tinyCircularLight} />
+        <div className={styles.gradientAdjustment} />
+        <div className={styles.sunrise} />
+        <div className={styles.colorGrade} />
+        <div className={styles.contrast} />
+        <div className={styles.contrast2} />
         <div className={styles.yummyColorGrading} />
         <div className={styles.warmth} />
         <div className={styles.whiteOverlay} />
@@ -115,6 +121,12 @@ export default function WelcomeAnimation({
             <p>Train to San Francisco</p>
           </div>
           <p className={styles.time}>{time}</p>
+        </div>
+        <div className={styles.infoContainer} style={{ opacity: 0, filter: "blur(4px)" }}>
+          <p>what does it feel like to be lost to wonder on your local daily commute?</p>
+          <p>hop on, enjoy the skies today :-)</p>
+          <div />
+          <p>handmade in the browser with divs, gradients, &amp; perlin noise for generating bumpy motions</p>
         </div>
       </div>
     </div>

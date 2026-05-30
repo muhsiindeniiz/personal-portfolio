@@ -1,11 +1,14 @@
 export const profile = {
   name: "Muhsin Deniz",
+  title: "Full-Stack · Mobile Engineer",
   avatar: "/media/avatar-03.webp",
+  email: "mnknsro413@gmail.com",
 };
 
 export const socials = {
   twitter: "https://x.com/muhsindenizz",
   linkedin: "https://www.linkedin.com/in/muhsindeniz",
+  github: "https://github.com/muhsiindeniiz",
 };
 
 export type Project = {
@@ -23,36 +26,36 @@ export const projects: Project[] = [
     title: "Apilex.ai",
     description: "AI Legal Assistant · 3,500+ Lawyers",
     href: "https://apilex.ai",
-    border: "border-pink-400/40 dark:border-pink-900/40",
-    ring: "ring-pink-400/20",
+    border: "border-pink-900/40",
+    ring: "ring-pink-700/20",
     overlay:
-      "bg-linear-to-bl mix-blend-overlay from-pink-400/40 to-pink-700/60 dark:from-pink-200/60 dark:to-pink-400/60",
+      "bg-linear-to-bl from-pink-900/20 to-pink-700/10",
   },
   {
     title: "Madlen",
     description: "AI Teaching Platform · 70K+ Students",
     href: "https://madlen.io",
-    border: "border-tasman-200/70 dark:border-tasman-600/60",
+    border: "border-tasman-600/40",
     ring: "ring-tasman-600/20",
     overlay:
-      "bg-linear-to-bl mix-blend-overlay from-tasman-200 to-tasman-600 dark:from-tasman-200 dark:to-tasman-600",
+      "bg-linear-to-bl from-tasman-600/15 to-tasman-600/5",
   },
   {
     title: "A1Mobile.ai",
     description: "AI Voice Agent for Business Phone Lines",
     href: "https://a1mobile.ai",
-    border: "border-haze-400/70 dark:border-haze-700/60",
-    ring: "ring-haze-400/20",
+    border: "border-haze-700/40",
+    ring: "ring-haze-700/20",
     overlay:
-      "bg-linear-to-bl mix-blend-overlay from-haze-400 to-haze-700 dark:from-haze-200 dark:to-haze-500",
+      "bg-linear-to-bl from-haze-700/20 to-haze-900/10",
   },
   {
     title: "Imperum",
     description: "Autonomous AI SecOps · Threat Detection & Response",
     href: "https://imperum.ai",
-    border: "border-haze-700/70 dark:border-haze-900/70",
-    ring: "ring-haze-700/20",
+    border: "border-haze-900/60",
+    ring: "ring-haze-900/30",
     overlay:
-      "bg-linear-to-bl mix-blend-overlay from-haze-500 to-haze-900 dark:from-haze-500 dark:to-haze-900",
+      "bg-linear-to-bl from-haze-900/20 to-haze-900/5",
   },
 ];

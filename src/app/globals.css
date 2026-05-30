@@ -12,7 +12,7 @@
   --breakpoint-xs: 30rem;
 
   /* base surfaces */
-  --color-background: oklch(0.16 0.004 286);
+  --color-background: #191c1e;
   --color-foreground: oklch(0.97 0.002 286);
   --color-muted: oklch(0.24 0.005 286);
   --color-muted-foreground: oklch(0.72 0.01 286);

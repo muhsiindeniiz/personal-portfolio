@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { profile, socials, projects } from "@/lib/data";
-import { XIcon, LinkedInIcon, ArrowUpRightIcon } from "./icons";
+import { XIcon, LinkedInIcon, ArrowUpRightIcon, EnvelopeIcon } from "./icons";
 
 const sectionClass =
   "@container mx-auto grid w-full max-w-(--breakpoint-md) items-baseline gap-x-6 gap-y-4 p-5 py-0 xs:grid-cols-[75px_1fr] sm:px-8";
@@ -11,7 +11,7 @@ const headingClass =
 const socialLinkClass =
   "group flex items-center gap-2.5";
 const socialIconWrap =
-  "flex size-8 items-center justify-center rounded border bg-background bg-linear-to-tr from-muted to-muted/0 transition-shadow duration-300 group-hocus:ring-4 group-hocus:ring-offset-1 dark:bg-linear-to-bl";
+  "flex size-8 items-center justify-center rounded border bg-background bg-linear-to-tr from-muted to-muted/0 transition-shadow duration-300 group-hocus:ring-2 group-hocus:ring-border dark:bg-linear-to-bl";
 const socialLabel =
   "text-sm text-muted-foreground transition-colors group-hocus:text-foreground";
 
@@ -31,10 +31,11 @@ export default function HomeContent() {
             priority
             className="size-[6rem] select-none rounded-full ring-4 ring-ring ring-offset-2"
           />
-          <div className="flex items-center gap-3">
+          <div className="flex flex-col gap-1">
             <h1 className="cursor-default select-none text-3xl font-bold tracking-tight">
               {profile.name}
             </h1>
+            <p className="text-sm text-muted-foreground">{profile.title}</p>
           </div>
         </div>
       </section>
@@ -98,6 +99,15 @@ export default function HomeContent() {
         </h2>
         <div className="flex flex-wrap items-center justify-start gap-5">
           <a
+            href={`mailto:${profile.email}`}
+            className={socialLinkClass}
+          >
+            <div className={socialIconWrap}>
+              <EnvelopeIcon className="text-foreground" />
+            </div>
+            <span className={socialLabel}>{profile.email}</span>
+          </a>
+          <a
             href={socials.twitter}
             target="_blank"
             rel="noreferrer"
@@ -135,7 +145,7 @@ export default function HomeContent() {
                 href={project.href}
                 target="_blank"
                 rel="noreferrer"
-                className={`group relative flex flex-col gap-2 overflow-hidden rounded-lg border bg-background px-4 py-3 saturate-150 transition-shadows duration-300 hocus:ring-4 hocus:ring-offset-1 ${project.border} ${project.ring}`}
+                className={`group relative flex flex-col gap-2 overflow-hidden rounded-lg border bg-background px-4 py-3 transition-shadows duration-300 hocus:ring-2 ${project.border} ${project.ring}`}
               >
                 <div className="flex w-full flex-row items-baseline justify-between">
                   <span className="text-xs text-muted-foreground/75">
