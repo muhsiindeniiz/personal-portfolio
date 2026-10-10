@@ -80,7 +80,12 @@ export default function PostEditor(props: Props) {
   const markDirty = () => {
     dirty.current = true;
   };
-  const editor = usePostEditor(initial?.content ?? EMPTY_DOC, markDirty);
+  /** An edited field's error is stale until the next submit re-checks it. */
+  const touch = (field: keyof PostFieldErrors) => {
+    dirty.current = true;
+    setErrors((current) => (current[field] ? { ...current, [field]: undefined } : current));
+  };
+  const editor = usePostEditor(initial?.content ?? EMPTY_DOC, () => touch("content"));
 
   useEffect(() => {
     const warn = (event: BeforeUnloadEvent) => {
@@ -131,9 +136,12 @@ export default function PostEditor(props: Props) {
           id="post-title"
           value={title}
           onChange={(e) => {
-            markDirty();
+            touch("title");
             setTitle(e.target.value);
-            if (!slugTouched) setSlug(slugify(e.target.value));
+            if (!slugTouched) {
+              touch("slug");
+              setSlug(slugify(e.target.value));
+            }
           }}
           maxLength={TITLE_MAX}
           required
@@ -157,7 +165,7 @@ export default function PostEditor(props: Props) {
           id="post-slug"
           value={slug}
           onChange={(e) => {
-            markDirty();
+            touch("slug");
             setSlugTouched(true);
             setSlug(e.target.value.toLowerCase());
           }}
@@ -182,7 +190,7 @@ export default function PostEditor(props: Props) {
           id="post-description"
           value={description}
           onChange={(e) => {
-            markDirty();
+            touch("description");
             setDescription(e.target.value);
           }}
           maxLength={DESCRIPTION_MAX}
@@ -218,7 +226,7 @@ export default function PostEditor(props: Props) {
                 value={option.value}
                 checked={status === option.value}
                 onChange={() => {
-                  markDirty();
+                  touch("status");
                   setStatus(option.value);
                 }}
                 className="sr-only"
