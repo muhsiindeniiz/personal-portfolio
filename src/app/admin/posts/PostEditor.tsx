@@ -77,9 +77,6 @@ export default function PostEditor(props: Props) {
   const [isPending, startTransition] = useTransition();
   const dirty = useRef(false);
 
-  const markDirty = () => {
-    dirty.current = true;
-  };
   /** An edited field's error is stale until the next submit re-checks it. */
   const touch = (field: keyof PostFieldErrors) => {
     dirty.current = true;
