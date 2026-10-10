@@ -83,7 +83,7 @@
   border-bottom: 0.5px solid var(--color-border);
 }
 
-.header p {
+.header h1 {
   color: var(--color-foreground) !important;
   font-size: 14px !important;
   font-weight: 500;

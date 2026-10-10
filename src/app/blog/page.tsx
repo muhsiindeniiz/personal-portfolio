@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { listPublishedPosts } from "@/lib/blog/store";
 import styles from "./blog.module.css";
 
 export const metadata: Metadata = {
@@ -7,16 +8,9 @@ export const metadata: Metadata = {
   description: "Writings by Muhsin Deniz on software, building products, and everything in between.",
 };
 
-const posts = [
-  {
-    slug: "welcome",
-    title: "Welcome",
-    description: "A first hello from the other side of the screen",
-    date: "May '25",
-  },
-];
+export default async function BlogPage() {
+  const posts = (await listPublishedPosts()) ?? [];
 
-export default function BlogPage() {
   return (
     <div className={styles.container}>
       <div className={styles.nav}>
@@ -29,7 +23,7 @@ export default function BlogPage() {
       <div className={styles.content}>
         {posts.map((post) => (
           <Link
-            key={post.slug}
+            key={post.id}
             href={`/blog/${post.slug}`}
             className={styles.project}
           >
