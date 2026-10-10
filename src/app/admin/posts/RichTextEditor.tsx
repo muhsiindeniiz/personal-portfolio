@@ -70,6 +70,8 @@ function ToolbarButton({
       aria-label={label}
       aria-pressed={active}
       disabled={disabled}
+      // Keeps focus (and the selection) in the editor when clicked with a mouse.
+      onMouseDown={(event) => event.preventDefault()}
       onClick={onClick}
       className="min-w-8 rounded px-2 py-1 font-mono text-xs text-muted-foreground transition-colors hocus:bg-muted hocus:text-foreground aria-pressed:bg-muted aria-pressed:text-foreground focus-visible:outline-2 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-40"
     >

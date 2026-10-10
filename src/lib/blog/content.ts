@@ -157,6 +157,9 @@ export function normalizeDoc(value: unknown): Doc | null {
 
   const content = normalizeChildren(doc.content, 0, { nodes: 0, text: 0 });
   if (!content) return null;
+  // The editor keeps an empty paragraph after a trailing list or quote.
+  const isEmptyParagraph = (node: DocNode) => node.type === "paragraph" && !("content" in node);
+  while (content.length && isEmptyParagraph(content[content.length - 1])) content.pop();
   return { type: "doc", content: content.length ? content : EMPTY_DOC.content };
 }
 
