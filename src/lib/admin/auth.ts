@@ -1,26 +1,20 @@
 // Server-only. Every admin page and server action must call requireAdmin()
-// before touching data; this is the authorization boundary.
+// before touching data; this is the authorization boundary. proxy.ts only
+// keeps tokens fresh, it does not decide who gets in.
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
-import { getAdminConfig } from "./config";
-import { SESSION_TTL_SECONDS, createSessionToken, verifySessionToken } from "./session";
+import { cache } from "react";
+import { ACCESS_COOKIE, clearSessionCookies, writeSessionCookies } from "./session";
+import { getUser, isAdminUser, signOut, type AuthTokens } from "./supabase-auth";
 
-const isProduction = process.env.NODE_ENV === "production";
+/** Verified once per request, however many components ask. */
+export const getAdminSession = cache(async (): Promise<{ email: string } | null> => {
+  const token = (await cookies()).get(ACCESS_COOKIE)?.value;
+  if (!token || token.length > 4096) return null;
 
-// `__Host-` forces Secure, Path=/ and no Domain, so the cookie can't be set or
-// shadowed by a subdomain. Browsers only accept it over HTTPS, hence dev name.
-export const SESSION_COOKIE = isProduction ? "__Host-admin_session" : "admin_session";
-
-export async function getAdminSession(): Promise<{ email: string } | null> {
-  // Read cookies first: it marks the route dynamic even when config is
-  // missing at build time, so no auth decision is ever prerendered.
-  const token = (await cookies()).get(SESSION_COOKIE)?.value;
-  const config = getAdminConfig();
-  if (!token || !config) return null;
-
-  const email = verifySessionToken(token, config);
-  return email ? { email } : null;
-}
+  const user = await getUser(token);
+  return isAdminUser(user) ? { email: user.email } : null;
+});
 
 export async function requireAdmin(): Promise<{ email: string }> {
   const session = await getAdminSession();
@@ -28,19 +22,13 @@ export async function requireAdmin(): Promise<{ email: string }> {
   return session;
 }
 
-export async function startAdminSession(): Promise<void> {
-  const config = getAdminConfig();
-  if (!config) throw new Error("Admin panel is not configured");
-
-  (await cookies()).set(SESSION_COOKIE, createSessionToken(config), {
-    httpOnly: true,
-    secure: isProduction,
-    sameSite: "strict",
-    path: "/",
-    maxAge: SESSION_TTL_SECONDS,
-  });
+export async function startAdminSession(tokens: AuthTokens): Promise<void> {
+  writeSessionCookies(await cookies(), tokens);
 }
 
 export async function endAdminSession(): Promise<void> {
-  (await cookies()).delete({ name: SESSION_COOKIE, path: "/", secure: isProduction });
+  const jar = await cookies();
+  const token = jar.get(ACCESS_COOKIE)?.value;
+  if (token) await signOut(token);
+  clearSessionCookies(jar);
 }

@@ -6,8 +6,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint",
-    "admin:hash-password": "node scripts/hash-admin-password.mjs"
+    "lint": "next lint"
   },
   "dependencies": {
     "@tiptap/pm": "3.31.4",
