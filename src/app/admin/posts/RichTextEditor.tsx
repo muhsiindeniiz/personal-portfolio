@@ -32,7 +32,7 @@ export function usePostEditor(initialContent: Doc, onChange: () => void): Editor
     editorProps: {
       attributes: {
         class: `${proseClassName} min-h-72 px-4 py-4 focus:outline-none`,
-        "aria-label": "Yazı içeriği",
+        "aria-labelledby": "post-content-label",
         "aria-multiline": "true",
         role: "textbox",
         "aria-describedby": CONTENT_ERROR_ID,

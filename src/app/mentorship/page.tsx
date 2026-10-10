@@ -10,11 +10,11 @@ export const metadata: Metadata = {
   title,
   description,
   alternates: {
-    canonical: "/frontend-mentor-application",
+    canonical: "/mentorship",
   },
   openGraph: {
     type: "website",
-    url: "/frontend-mentor-application",
+    url: "/mentorship",
     title,
     description,
     locale: "tr_TR",

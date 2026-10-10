@@ -11,7 +11,8 @@ export type Mark =
 
 export type DocNode =
   | { type: "text"; text: string; marks?: Mark[] }
-  | { type: "hardBreak" | "horizontalRule" }
+  | { type: "hardBreak" }
+  | { type: "horizontalRule" }
   | { type: "heading"; attrs: { level: 2 | 3 }; content?: DocNode[] }
   | { type: "orderedList"; attrs: { start: number }; content?: DocNode[] }
   | {
@@ -121,7 +122,7 @@ function normalizeNode(value: unknown, depth: number, budget: Budget): DocNode |
     return marks.length ? { type, text: node.text, marks } : { type, text: node.text };
   }
 
-  if (type === "hardBreak" || type === "horizontalRule") return { type };
+  if (type === "hardBreak" || type === "horizontalRule") return { type: type as "hardBreak" };
 
   const content = normalizeChildren(node.content, depth, budget);
   if (!content) return null;
@@ -129,8 +130,8 @@ function normalizeNode(value: unknown, depth: number, budget: Budget): DocNode |
     content.length ? { ...base, content } : base;
 
   if (type === "heading") {
-    const level = asRecord(node.attrs)?.level === 3 ? 3 : 2;
-    return withContent({ type, attrs: { level } });
+    const level: 2 | 3 = asRecord(node.attrs)?.level === 3 ? 3 : 2;
+    return withContent({ type: "heading" as const, attrs: { level } });
   }
 
   if (type === "orderedList") {
@@ -139,7 +140,7 @@ function normalizeNode(value: unknown, depth: number, budget: Budget): DocNode |
       typeof start === "number" && Number.isInteger(start) && start >= 1 && start <= 10_000
         ? start
         : 1;
-    return withContent({ type, attrs: { start: safeStart } });
+    return withContent({ type: "orderedList" as const, attrs: { start: safeStart } });
   }
 
   if (CONTAINER_TYPES.has(type)) {
