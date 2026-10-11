@@ -37,12 +37,6 @@ export function createRateLimiter({
   };
 }
 
-/** Mentorship application submissions: 5 per IP per hour. */
-export const isRateLimited = createRateLimiter({
-  windowMs: 60 * 60 * 1000,
-  max: 5,
-});
-
 /** Client IP as reported by the hosting proxy (Vercel overwrites this header). */
 export function clientIpFrom(headers: Headers): string {
   return (

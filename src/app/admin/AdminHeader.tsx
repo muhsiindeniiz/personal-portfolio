@@ -3,7 +3,6 @@ import { logout } from "./actions";
 
 const sections = [
   { key: "posts", href: "/admin/posts", label: "Yazılar" },
-  { key: "applications", href: "/admin/applications", label: "Başvurular" },
 ] as const;
 
 export default function AdminHeader({

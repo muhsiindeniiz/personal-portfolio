@@ -2,12 +2,6 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
-  async redirects() {
-    return [
-      // Old mentorship URL; keep shared links working.
-      { source: "/frontend-mentor-application", destination: "/mentorship", permanent: true },
-    ];
-  },
   async headers() {
     return [
       {

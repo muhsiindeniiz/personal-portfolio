@@ -15,7 +15,7 @@ export default async function AdminLoginPage() {
       <div className="flex flex-col gap-2">
         <h1 className="text-2xl font-bold tracking-tight">Yönetici girişi</h1>
         <p className="text-sm text-muted-foreground">
-          Blog yazılarını ve mentörlük başvurularını yönetmek için giriş yap.
+          Blog yazılarını yönetmek için giriş yap.
         </p>
       </div>
       <LoginForm />
