@@ -3,6 +3,7 @@
 import { revalidatePath, updateTag } from "next/cache";
 import { redirect } from "next/navigation";
 import { requireAdmin } from "@/lib/admin/auth";
+import { deleteComment, reactionsTag } from "@/lib/blog/reactions";
 import { validatePost, type PostFieldErrors } from "@/lib/blog/schema";
 import {
   BLOG_CACHE_TAG,
@@ -76,4 +77,14 @@ export async function deletePostAction(id: string): Promise<{ error: string } | 
 
   refreshBlog(result.post.slug);
   redirect("/admin/posts");
+}
+
+export async function deleteCommentAction(commentId: string): Promise<{ error: string } | void> {
+  await requireAdmin();
+
+  const deletedFrom = await deleteComment(commentId);
+  if (!deletedFrom) return { error: "Yorum silinemedi. Zaten silinmiş olabilir." };
+
+  updateTag(reactionsTag(deletedFrom));
+  revalidatePath(`/admin/posts/${deletedFrom}`);
 }

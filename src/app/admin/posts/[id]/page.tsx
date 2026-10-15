@@ -3,9 +3,11 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import PostContent from "@/components/PostContent";
 import { requireAdmin } from "@/lib/admin/auth";
+import { getLikeCount, listComments } from "@/lib/blog/reactions";
 import { getPost } from "@/lib/blog/store";
 import AdminHeader from "../../AdminHeader";
 import { formatDate } from "../../format";
+import DeleteCommentButton from "../DeleteCommentButton";
 import DeletePostButton from "../DeletePostButton";
 import StatusBadge from "../StatusBadge";
 
@@ -18,6 +20,9 @@ export default async function AdminPostPage({ params }: { params: Promise<{ id: 
   const session = await requireAdmin();
   const post = await getPost((await params).id);
   if (post === null) notFound();
+
+  const [likes, comments] =
+    post === "error" ? [null, null] : await Promise.all([getLikeCount(post.id), listComments(post.id, false)]);
 
   return (
     <>
@@ -68,6 +73,7 @@ export default async function AdminPostPage({ params }: { params: Promise<{ id: 
                 { term: "Yayın tarihi", detail: post.publishedAt ? formatDate(post.publishedAt) : "—" },
                 { term: "Oluşturulma", detail: formatDate(post.createdAt) },
                 { term: "Son güncelleme", detail: formatDate(post.updatedAt) },
+                { term: "Beğeni", detail: likes ?? "—" },
               ].map((fact) => (
                 <div
                   key={fact.term}
@@ -81,6 +87,38 @@ export default async function AdminPostPage({ params }: { params: Promise<{ id: 
 
             <section aria-label="İçerik önizlemesi" className="max-w-[425px]">
               <PostContent content={post.content} />
+            </section>
+
+            <section aria-labelledby="comments-title" className="flex flex-col gap-4">
+              <h2 id="comments-title" className="text-lg font-semibold tracking-tight">
+                Yorumlar{comments ? ` (${comments.length})` : ""}
+              </h2>
+              {comments === null ? (
+                <p role="alert" className="rounded-md border border-destructive/50 px-4 py-3 text-sm">
+                  Yorumlar yüklenemedi. Veritabanı bağlantısını kontrol et.
+                </p>
+              ) : comments.length === 0 ? (
+                <p className="text-sm text-muted-foreground">Henüz yorum yok.</p>
+              ) : (
+                <ul className="divide-y border-y">
+                  {comments.map((comment) => (
+                    <li key={comment.id} className="flex flex-col gap-2 py-4">
+                      <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                        <span className="min-w-0 break-words text-sm font-medium">{comment.authorName}</span>
+                        <time dateTime={comment.createdAt} className="text-xs text-muted-foreground/70">
+                          {formatDate(comment.createdAt)}
+                        </time>
+                      </div>
+                      <p className="whitespace-pre-line break-words text-sm text-muted-foreground">
+                        {comment.body}
+                      </p>
+                      <div className="flex flex-wrap items-center gap-2">
+                        <DeleteCommentButton commentId={comment.id} />
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              )}
             </section>
           </article>
         )}

@@ -1,0 +1,190 @@
+/* Likes and responses under a post. Selectors are scoped under .bar and
+   .responses so they win over post.module.css's `.text p` rules. */
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 10px 0;
+  border-top: 0.5px solid var(--color-border);
+  border-bottom: 0.5px solid var(--color-border);
+}
+
+.action {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  color: #6f6f6f;
+  font: inherit;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  text-decoration: none;
+  cursor: pointer;
+  transition: color 0.1s ease-out;
+}
+
+.action:hover {
+  color: #a1a1a1;
+}
+
+.action:focus-visible,
+.submit:focus-visible {
+  outline: 2px solid var(--color-ring);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.heart,
+.bubble {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+
+.heart {
+  transition: transform 0.15s ease-out, fill 0.15s ease-out;
+}
+
+.action[data-active] {
+  color: var(--color-pink-400);
+}
+
+.action[data-active] .heart {
+  fill: currentColor;
+  transform: scale(1.08);
+}
+
+.action:active .heart {
+  transform: scale(0.88);
+}
+
+.responses {
+  margin-top: 36px;
+  margin-bottom: 40px;
+}
+
+.responses .title {
+  color: var(--color-foreground);
+  font-size: 13px;
+  font-weight: 500;
+  margin: 0 0 16px;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.input {
+  width: 100%;
+  padding: 8px 10px;
+  border: 0.5px solid var(--color-border);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--color-foreground);
+  font: inherit;
+  font-size: 13px;
+  line-height: 1.6;
+  resize: vertical;
+  transition: border-color 0.1s ease-out;
+}
+
+.input::placeholder {
+  color: #6f6f6f;
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--color-ring);
+}
+
+.honeypot {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.formFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.responses .hint,
+.responses .error {
+  font-size: 11px;
+  margin: 0;
+  line-height: 1.5;
+}
+
+.responses .hint {
+  color: #6f6f6f;
+}
+
+.responses .error {
+  color: var(--color-destructive);
+}
+
+.submit {
+  flex-shrink: 0;
+  padding: 6px 12px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--color-foreground);
+  color: var(--color-background);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: opacity 0.1s ease-out;
+}
+
+.submit:hover {
+  opacity: 0.9;
+}
+
+.submit:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.list {
+  list-style: none;
+  margin: 24px 0 0;
+  padding: 0;
+}
+
+.comment {
+  padding: 16px 0;
+  border-top: 0.5px solid var(--color-border);
+}
+
+.responses .meta {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 0 0 6px;
+  color: #6f6f6f;
+  font-size: 11px;
+}
+
+.author {
+  color: var(--color-foreground);
+  font-size: 12px;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.responses .body {
+  margin: 0;
+  white-space: pre-line;
+  overflow-wrap: break-word;
+}
