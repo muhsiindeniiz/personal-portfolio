@@ -9,6 +9,7 @@ import { getVisitorId } from "@/lib/blog/visitor";
 import styles from "../post.module.css";
 import CommentForm from "./CommentForm";
 import LikeButton from "./LikeButton";
+import MarkAsRead from "./MarkAsRead";
 import reactions from "./reactions.module.css";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -47,6 +48,7 @@ export default async function BlogPostPage({ params }: Props) {
 
   return (
     <div className={styles.wrapper}>
+      <MarkAsRead slug={post.slug} />
       <div className={styles.nav}>
         <Link href="/blog" className={styles.back}>
           Back

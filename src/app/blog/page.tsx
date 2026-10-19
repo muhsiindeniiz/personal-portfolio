@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { listPublishedPosts } from "@/lib/blog/store";
 import styles from "./blog.module.css";
+import NewBadge from "./NewBadge";
 
 export const metadata: Metadata = {
   title: "Blog",
@@ -27,7 +28,10 @@ export default async function BlogPage() {
             href={`/blog/${post.slug}`}
             className={styles.project}
           >
-            <p className={styles.name}>{post.title}</p>
+            <p className={styles.name}>
+              {post.title}
+              <NewBadge slug={post.slug} publishedAt={post.publishedAt} />
+            </p>
             <div className={styles.divider} />
             <p className={styles.desc}>{post.description}</p>
           </Link>
