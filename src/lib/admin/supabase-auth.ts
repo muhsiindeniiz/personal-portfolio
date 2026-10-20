@@ -46,12 +46,17 @@ export function isAdminUser(user: AuthUser | null): user is AuthUser {
   return user !== null && user.emailConfirmed && user.role === "admin";
 }
 
+type CallResult =
+  | { ok: true; body: unknown }
+  /** `rejected`: Supabase answered and said no. Otherwise it couldn't be reached. */
+  | { ok: false; rejected: boolean };
+
 async function call(
   path: string,
   init: { method: "GET" | "POST"; body?: unknown; accessToken?: string },
-): Promise<unknown | null> {
+): Promise<CallResult> {
   const endpoint = authEndpoint(path);
-  if (!endpoint) return null;
+  if (!endpoint) return { ok: false, rejected: false };
 
   let response: Response;
   try {
@@ -68,15 +73,16 @@ async function call(
     });
   } catch (error) {
     console.error("[admin] auth request failed:", error instanceof Error ? error.name : "unknown");
-    return null;
+    return { ok: false, rejected: false };
   }
 
   // Bodies of failed auth calls can echo the submitted email; not logged.
   if (!response.ok) {
     if (response.status >= 500) console.error("[admin] auth rejected with status", response.status);
-    return null;
+    return { ok: false, rejected: response.status >= 400 && response.status < 500 };
   }
-  return response.status === 204 ? {} : response.json().catch(() => null);
+  const body = response.status === 204 ? {} : await response.json().catch(() => null);
+  return { ok: true, body };
 }
 
 function toTokens(value: unknown): AuthTokens | null {
@@ -100,23 +106,31 @@ function toTokens(value: unknown): AuthTokens | null {
 }
 
 export async function signInWithPassword(email: string, password: string): Promise<AuthTokens | null> {
-  return toTokens(
-    await call("token?grant_type=password", { method: "POST", body: { email, password } }),
-  );
+  const result = await call("token?grant_type=password", {
+    method: "POST",
+    body: { email, password },
+  });
+  return result.ok ? toTokens(result.body) : null;
 }
 
-export async function refreshSession(refreshToken: string): Promise<AuthTokens | null> {
-  return toTokens(
-    await call("token?grant_type=refresh_token", {
-      method: "POST",
-      body: { refresh_token: refreshToken },
-    }),
-  );
+/**
+ * "rejected" means the refresh token is no longer valid (revoked, signed out
+ * elsewhere); null means Supabase couldn't be reached and the session should
+ * be kept for the next attempt.
+ */
+export async function refreshSession(refreshToken: string): Promise<AuthTokens | "rejected" | null> {
+  const result = await call("token?grant_type=refresh_token", {
+    method: "POST",
+    body: { refresh_token: refreshToken },
+  });
+  if (!result.ok) return result.rejected ? "rejected" : null;
+  return toTokens(result.body) ?? "rejected";
 }
 
-/** Asks Supabase who the access token belongs to; this is what authorizes a request. */
+/** Asks Supabase who the access token belongs to. See verifyAccessToken for the fast path. */
 export async function getUser(accessToken: string): Promise<AuthUser | null> {
-  return toUser(await call("user", { method: "GET", accessToken }));
+  const result = await call("user", { method: "GET", accessToken });
+  return result.ok ? toUser(result.body) : null;
 }
 
 /** Revokes the session's refresh tokens on the Supabase side. */

@@ -19,10 +19,15 @@ export async function proxy(request: NextRequest) {
   const rawRefresh = request.cookies.get(REFRESH_COOKIE)?.value;
   if (!rawRefresh) return NextResponse.next();
 
-  const refresh = parseRefreshCookie(rawRefresh);
-  const tokens = refresh && (await refreshSession(refresh.token));
+  const refreshToken = parseRefreshCookie(rawRefresh);
+  const tokens = refreshToken ? await refreshSession(refreshToken) : "rejected";
 
-  if (!refresh || !tokens || !isAdminUser(tokens.user)) {
+  // Supabase unreachable: keep the cookies and try again on the next request.
+  if (tokens === null) return NextResponse.next();
+
+  // Only a definite "no" from Supabase (revoked or invalid token, not an admin
+  // any more) ends the session.
+  if (tokens === "rejected" || !isAdminUser(tokens.user)) {
     request.cookies.delete(ACCESS_COOKIE);
     request.cookies.delete(REFRESH_COOKIE);
     const response = NextResponse.next({ request });
@@ -31,13 +36,9 @@ export async function proxy(request: NextRequest) {
   }
 
   // Updated on the request too, so this very render sees the new token.
-  writeSessionCookies(
-    { set: (name: string, value: string) => request.cookies.set(name, value) },
-    tokens,
-    refresh.loginAt,
-  );
+  writeSessionCookies({ set: (name: string, value: string) => request.cookies.set(name, value) }, tokens);
   const response = NextResponse.next({ request });
-  writeSessionCookies(response.cookies, tokens, refresh.loginAt);
+  writeSessionCookies(response.cookies, tokens);
   return response;
 }
 

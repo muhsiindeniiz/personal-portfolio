@@ -8,7 +8,7 @@ export const metadata: Metadata = {
 };
 
 export default async function AdminLoginPage() {
-  if (await getAdminSession()) redirect("/admin");
+  if (await getAdminSession()) redirect("/admin/posts");
 
   return (
     <main className="mx-auto flex min-h-dvh w-full max-w-sm flex-col justify-center gap-8 px-5 py-16">

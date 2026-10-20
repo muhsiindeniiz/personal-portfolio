@@ -10,15 +10,22 @@ const isProduction = process.env.NODE_ENV === "production";
 export const ACCESS_COOKIE = isProduction ? "__Host-admin_access" : "admin_access";
 export const REFRESH_COOKIE = isProduction ? "__Host-admin_refresh" : "admin_refresh";
 
-/** Hard cap on a session, however often its tokens are refreshed. */
-export const SESSION_MAX_SECONDS = 8 * 60 * 60;
+/**
+ * Sessions last until the admin logs out. The refresh cookie is renewed every
+ * time the access token is refreshed; 400 days is the longest lifetime
+ * browsers accept, so it only lapses after that long without a visit.
+ */
+const REFRESH_COOKIE_MAX_AGE_SECONDS = 400 * 24 * 60 * 60;
 /** Refresh the access token when it has less than this left. */
 export const REFRESH_MARGIN_SECONDS = 60;
 
+// Lax, not strict: with strict, opening /admin from a link in another site or
+// app sends no cookies and looks like being logged out. Server actions still
+// reject cross-origin POSTs.
 const baseOptions = {
   httpOnly: true,
   secure: isProduction,
-  sameSite: "strict" as const,
+  sameSite: "lax" as const,
   path: "/",
 };
 
@@ -28,29 +35,18 @@ type CookieWriter = {
 
 const now = () => Math.floor(Date.now() / 1000);
 
-/**
- * The refresh cookie carries the login time next to the token
- * (`<loginAt>.<refreshToken>`), so refreshing never extends the session past
- * SESSION_MAX_SECONDS.
- */
-export function parseRefreshCookie(value: string | undefined): { loginAt: number; token: string } | null {
+/** The refresh token, also accepting the older `<loginAt>.<token>` cookie format. */
+export function parseRefreshCookie(value: string | undefined): string | null {
   if (!value || value.length > 2048) return null;
-  const dot = value.indexOf(".");
-  const loginAt = Number(value.slice(0, dot));
-  const token = value.slice(dot + 1);
-  if (dot < 1 || !Number.isInteger(loginAt) || !token) return null;
-  if (loginAt > now() + 60 || now() - loginAt >= SESSION_MAX_SECONDS) return null;
-  return { loginAt, token };
+  return value.replace(/^\d{9,11}\./, "") || null;
 }
 
-export function writeSessionCookies(jar: CookieWriter, tokens: AuthTokens, loginAt = now()): void {
-  const remaining = loginAt + SESSION_MAX_SECONDS - now();
-  if (remaining <= 0) return;
-  jar.set(ACCESS_COOKIE, tokens.accessToken, {
+export function writeSessionCookies(jar: CookieWriter, tokens: AuthTokens): void {
+  jar.set(ACCESS_COOKIE, tokens.accessToken, { ...baseOptions, maxAge: tokens.expiresIn });
+  jar.set(REFRESH_COOKIE, tokens.refreshToken, {
     ...baseOptions,
-    maxAge: Math.min(tokens.expiresIn, remaining),
+    maxAge: REFRESH_COOKIE_MAX_AGE_SECONDS,
   });
-  jar.set(REFRESH_COOKIE, `${loginAt}.${tokens.refreshToken}`, { ...baseOptions, maxAge: remaining });
 }
 
 export function clearSessionCookies(jar: CookieWriter): void {
@@ -60,8 +56,8 @@ export function clearSessionCookies(jar: CookieWriter): void {
 
 /**
  * Seconds until the access token expires, read from its `exp` claim without
- * verifying it. Only used to decide when to refresh; authorization always
- * asks Supabase (see getUser).
+ * verifying it. Only used to decide when to refresh; authorization verifies
+ * the token (see verifyAccessToken).
  */
 export function accessTokenTtl(token: string | undefined): number {
   const payload = token?.split(".")[1];

@@ -188,3 +188,8 @@
   white-space: pre-line;
   overflow-wrap: break-word;
 }
+
+.action[data-placeholder] {
+  opacity: 0.4;
+  cursor: default;
+}

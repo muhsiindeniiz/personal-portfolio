@@ -18,11 +18,14 @@ const buttonClass =
 
 export default async function AdminPostPage({ params }: { params: Promise<{ id: string }> }) {
   const session = await requireAdmin();
-  const post = await getPost((await params).id);
+  const { id } = await params;
+  // The post and its reactions are loaded in parallel; both validate the id.
+  const [post, likes, comments] = await Promise.all([
+    getPost(id),
+    getLikeCount(id),
+    listComments(id, false),
+  ]);
   if (post === null) notFound();
-
-  const [likes, comments] =
-    post === "error" ? [null, null] : await Promise.all([getLikeCount(post.id), listComments(post.id, false)]);
 
   return (
     <>

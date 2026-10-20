@@ -45,5 +45,5 @@ export async function login(_prev: LoginState, formData: FormData): Promise<Logi
   }
 
   await startAdminSession(tokens);
-  redirect("/admin");
+  redirect("/admin/posts");
 }
