@@ -55,17 +55,45 @@
   font-size: 12px;
 }
 
+/* The list scrolls inside a fixed area when it outgrows the screen. Edges fade
+   out instead of showing a scrollbar, hinting that there's more. */
 .content {
+  --fade: 36px;
   display: flex;
   flex-direction: column;
-  justify-content: center;
   align-items: center;
-  height: calc(100dvh - 250px);
+  height: calc(100dvh - 200px);
   width: 100vw;
+  padding-block: var(--fade);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  mask-image: linear-gradient(
+    to bottom,
+    transparent,
+    #000 var(--fade),
+    #000 calc(100% - var(--fade)),
+    transparent
+  );
+}
+
+.content::-webkit-scrollbar {
+  display: none;
+}
+
+/* Centers a short list, and lets a long one start at the top (unlike
+   justify-content: center, which would cut off the first items). */
+.content > :first-child {
+  margin-top: auto;
+}
+
+.content > :last-child {
+  margin-bottom: auto;
 }
 
 .project {
   display: flex;
+  flex-shrink: 0;
   flex-direction: row;
   max-width: 500px;
   width: 70vw;
@@ -135,7 +163,8 @@
   }
 
   .content {
-    width: max-content;
+    /* Full width, so a swipe anywhere on the screen scrolls the list. */
+    width: 100vw;
     gap: 10px;
     margin-top: -60px;
   }
