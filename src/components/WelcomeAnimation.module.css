@@ -312,12 +312,10 @@
 .grain2 {
   pointer-events: none;
   mix-blend-mode: overlay;
-  width: 2000px;
-  height: 2000px;
   animation: 1s forwards loadIn;
   position: fixed;
-  top: 0;
-  left: 0;
+  inset: 0;
+  overflow: hidden;
 }
 
 .grain {
@@ -336,11 +334,11 @@
   opacity: 0.16;
   pointer-events: none;
   background-image: url(https://upload.wikimedia.org/wikipedia/commons/5/5c/Image_gaussian_noise_example.png);
-  width: calc(200% + 20rem);
-  height: calc(200% + 20rem);
+  width: calc(100% + 20rem);
+  height: calc(100% + 20rem);
   transition: opacity 0.5s;
   animation: 1s steps(2, end) infinite noise;
-  position: fixed;
+  position: absolute;
   top: -10rem;
   left: -10rem;
 }
@@ -550,11 +548,8 @@
   mix-blend-mode: soft-light;
   pointer-events: none;
   background: linear-gradient(#2f2e2e, #fff);
-  width: 2000px;
-  height: 100dvh;
   position: fixed;
-  top: 0;
-  left: 0;
+  inset: 0;
 }
 
 .sunrise {
@@ -562,11 +557,8 @@
   mix-blend-mode: color-dodge;
   pointer-events: none;
   background: linear-gradient(#674938 60%, #5a4848);
-  width: 2000px;
-  height: 100dvh;
   position: fixed;
-  top: 0;
-  left: 0;
+  inset: 0;
 }
 
 .colorGrade {
@@ -574,11 +566,8 @@
   mix-blend-mode: overlay;
   pointer-events: none;
   background: #878681;
-  width: 2000px;
-  height: 100dvh;
   position: fixed;
-  top: 0;
-  left: 0;
+  inset: 0;
 }
 
 .contrast {
@@ -586,11 +575,8 @@
   mix-blend-mode: soft-light;
   pointer-events: none;
   background: #60564b;
-  width: 2000px;
-  height: 100dvh;
   position: fixed;
-  top: 0;
-  left: 0;
+  inset: 0;
 }
 
 .contrast2 {
@@ -598,11 +584,8 @@
   mix-blend-mode: soft-light;
   pointer-events: none;
   background: #4a4644;
-  width: 2000px;
-  height: 100dvh;
   position: fixed;
-  top: 0;
-  left: 0;
+  inset: 0;
 }
 
 .infoContainer {
@@ -635,12 +618,9 @@
   pointer-events: none;
   opacity: 0;
   background: linear-gradient(#976846, #4b2501);
-  width: 2000px;
-  height: 100dvh;
   animation: 1s ease-in-out forwards loadIn;
   position: fixed;
-  top: 0;
-  left: 0;
+  inset: 0;
 }
 
 .warmth {
@@ -649,12 +629,9 @@
   pointer-events: none;
   opacity: 0;
   background: linear-gradient(#5d1e05, #2c1801);
-  width: 2000px;
-  height: 100dvh;
   animation: 1s ease-in-out forwards loadIn;
   position: fixed;
-  top: 0;
-  left: 0;
+  inset: 0;
 }
 
 .whiteOverlay {
@@ -664,12 +641,9 @@
   opacity: 1;
   pointer-events: none;
   background: #ffccac;
-  width: 2000px;
-  height: 100vh;
   animation: 2s ease-in-out forwards whiteFadeOut;
   position: fixed;
-  top: 0;
-  left: 0;
+  inset: 0;
 }
 
 @keyframes whiteFadeOut {
@@ -783,5 +757,25 @@
   }
   .video {
     left: -36%;
+  }
+}
+
+/*
+ * Lite mode for phones/tablets: mobile Safari kills the tab ("Can't open
+ * this page") when compositing memory runs out. Large blurred layers and the
+ * second grain layer are the most expensive parts, so drop them here. The
+ * 1080p window video is not rendered at all on these devices (see the TSX).
+ */
+@media (max-width: 1024px), (hover: none) and (pointer: coarse) {
+  .windowFrame,
+  .topBar,
+  .ceiling,
+  .sideBar,
+  .light {
+    filter: none;
+  }
+  .sideBarHighlight,
+  .grain2 {
+    display: none;
   }
 }

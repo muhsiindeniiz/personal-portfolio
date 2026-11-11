@@ -6,6 +6,9 @@ import styles from "./WelcomeAnimation.module.css";
 const VISIBLE_MS = 4000; // intro stays on screen for 5s
 const FADE_MS = 500; // matches the opacity transition duration
 
+// Must match the "lite mode" media query in WelcomeAnimation.module.css.
+const LITE_QUERY = "(max-width: 1024px), (hover: none) and (pointer: coarse)";
+
 function formatTime(date: Date) {
   return date.toLocaleTimeString("en-US", {
     hour: "numeric",
@@ -25,6 +28,14 @@ export default function WelcomeAnimation({
   // Empty on the server and the first client render so SSR markup matches;
   // the real time is filled in client-side via the effect below.
   const [time, setTime] = useState("");
+  // The 1080p window-reflection video (3D transform + mask + blend) is too
+  // heavy for mobile Safari, so it is only mounted on desktop. Starts false so
+  // SSR markup matches and mobile never even downloads it.
+  const [showWindowVideo, setShowWindowVideo] = useState(false);
+
+  useEffect(() => {
+    setShowWindowVideo(!window.matchMedia(LITE_QUERY).matches);
+  }, []);
 
   // Live clock for the destination overlay.
   useEffect(() => {
@@ -81,14 +92,16 @@ export default function WelcomeAnimation({
                         className={styles.clouds}
                         src="/videos/clouds.mp4"
                       />
-                      <video
-                        muted
-                        autoPlay
-                        loop
-                        playsInline
-                        className={styles.video}
-                        src="/videos/window.mp4"
-                      />
+                      {showWindowVideo && (
+                        <video
+                          muted
+                          autoPlay
+                          loop
+                          playsInline
+                          className={styles.video}
+                          src="/videos/window.mp4"
+                        />
+                      )}
                       <div className={styles.verticalBeams} />
                     </div>
                   </div>
