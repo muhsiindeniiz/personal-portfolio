@@ -2,7 +2,7 @@ export const profile = {
   name: "Muhsin Deniz",
   title: "Full-Stack · Mobile Engineer",
   avatar: "/media/avatar-03.webp",
-  email: "mnknsro413@gmail.com",
+  email: "hello@muhsindeniz.dev",
 };
 
 export const socials = {
