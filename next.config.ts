@@ -2,8 +2,19 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  // Static client demo sites live in public/tanitim/<slug>/index.html.
+  async rewrites() {
+    return [
+      { source: "/tanitim", destination: "/tanitim/index.html" },
+      { source: "/tanitim/:slug", destination: "/tanitim/:slug/index.html" },
+    ];
+  },
   async headers() {
     return [
+      {
+        source: "/tanitim/:path*",
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      },
       {
         // Admin panel: never framed, cached, indexed or leaking referrers.
         source: "/admin/:path*",
