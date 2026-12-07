@@ -101,7 +101,7 @@ const ONBOARDING = {
 
 const MOD_WEATHER = {
   enabled: true,
-  location: { name: "Konak, İzmir", lat: BUSINESS.lat, lon: BUSINESS.lon },
+  location: { name: `${BUSINESS.district}, ${BUSINESS.city}`, lat: BUSINESS.lat, lon: BUSINESS.lon },
   sources: { open_meteo: true, met_no: true, wttr: true },
   min_agreement: 2,
   refresh_minutes: 10,
@@ -324,7 +324,7 @@ const ACTIVATIONS = [];
   });
 });
 
-// Anlık hava (İzmir, Aralık): yağmurlu, 11°C.
+// Anlık hava (Samandağ, Aralık): yağmurlu, 11°C.
 const WEATHER = {
   last: {
     fetched_at: minutesAgo(6),

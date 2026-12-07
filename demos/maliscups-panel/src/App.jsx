@@ -5,6 +5,7 @@ import {
   PANEL_MODULES, PanelAccessContext, can, fetchPanelAccess, firstAllowedPath,
 } from "./lib/panelAccess";
 import Sidebar from "./components/Sidebar.jsx";
+import PanelHeader from "./components/PanelHeader.jsx";
 import { ToastProvider } from "./components/Toast.jsx";
 
 // Route bazlı kod bölme (code-splitting): her sayfa ayrı bir chunk olur ve
@@ -149,6 +150,7 @@ export default function App() {
         <div className="app-shell">
           <Sidebar onLogout={() => setAuth("out")} />
           <main className="app-main">
+            <PanelHeader />
             <Suspense fallback={<PageFallback />}>
               <Routes>
                 <Route path="/" element={guard("qr", <QRScreen />)} />

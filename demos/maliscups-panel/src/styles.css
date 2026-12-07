@@ -5345,3 +5345,94 @@ html, body { overflow-x: hidden; }
 .topbar-logo.ms-brand img { width: 32px; height: 32px; }
 .topbar-logo.ms-brand b { font-size: 16px; }
 .sidebar-logo-mini { border-radius: 50%; }
+
+/* ---------------------------------------------------------------------------
+   Panel üst başlığı (PanelHeader) — sayfa adı + şube seçici.
+   Masaüstünde içerik kayarken üstte yapışık kalır; mobilde topbar zaten
+   yapışık olduğu için normal akışta durur.
+   --------------------------------------------------------------------------- */
+.panel-header {
+  position: sticky; top: 0; z-index: 25;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  min-height: 68px; padding: 10px 28px;
+  background: color-mix(in srgb, var(--panel) 92%, transparent);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+.ph-title { display: flex; flex-direction: column; min-width: 0; }
+.ph-title b { font-size: 17px; font-weight: 800; color: var(--white); letter-spacing: -0.01em;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ph-crumb { font-size: 12px; font-weight: 600; color: var(--dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ph-crumb span { margin: 0 4px; opacity: 0.6; }
+
+.ph-branch { position: relative; flex: none; }
+.ph-branch-btn {
+  display: flex; align-items: center; gap: 10px; cursor: pointer;
+  padding: 6px 10px 6px 6px; min-width: 220px;
+  background: var(--panel); color: var(--ink);
+  border: 1px solid var(--line); border-radius: 14px;
+  box-shadow: 0 1px 2px var(--shadow);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  font: inherit; text-align: left;
+}
+.ph-branch-btn:hover, .ph-branch-btn.open { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(var(--accent-rgb), 0.16); }
+.ph-branch-ic { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px;
+  background: var(--inset); color: var(--accent-ink); flex: none; }
+.ph-branch-txt { display: flex; flex-direction: column; flex: 1; min-width: 0; line-height: 1.2; }
+.ph-branch-txt small { font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--dim); }
+.ph-branch-txt b { font-size: 14.5px; font-weight: 800; color: var(--white); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ph-chev { color: var(--dim); transition: transform 0.15s ease; flex: none; }
+.ph-branch-btn.open .ph-chev { transform: rotate(180deg); }
+
+.ph-menu {
+  position: absolute; right: 0; top: calc(100% + 8px); width: 330px; max-height: min(70vh, 560px); overflow: auto;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 16px;
+  box-shadow: 0 18px 48px var(--shadow-lg); padding: 6px; animation: pop 0.16s ease;
+}
+.ph-group { padding-top: 4px; }
+.ph-group-title { padding: 10px 12px 4px; font-size: 11px; font-weight: 800; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--dim); }
+.ph-opt {
+  display: flex; align-items: center; gap: 10px; width: 100%; padding: 9px 10px;
+  border: 0; background: transparent; color: var(--ink); border-radius: 11px; cursor: pointer;
+  font: inherit; text-align: left;
+}
+.ph-opt:hover:not(:disabled) { background: var(--tint-2); }
+.ph-opt.on { background: var(--inset); }
+.ph-opt:disabled { cursor: not-allowed; opacity: 0.55; }
+.ph-opt-ic { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 9px;
+  background: var(--inset); color: var(--accent-ink); flex: none; }
+.ph-opt.on .ph-opt-ic { background: var(--brand); color: #fff; }
+.ph-opt-txt { display: flex; flex-direction: column; flex: 1; min-width: 0; line-height: 1.25; }
+.ph-opt-txt b { font-size: 14px; font-weight: 700; color: var(--white); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.ph-opt-txt b em { font-style: normal; font-size: 10.5px; font-weight: 800; padding: 2px 7px; border-radius: 999px;
+  background: var(--inset); color: var(--accent-ink); letter-spacing: 0.02em; }
+.ph-opt-txt b em.soon { background: rgba(var(--warn-rgb), 0.16); color: var(--warn); }
+.ph-opt-txt small { font-size: 12px; color: var(--dim); }
+.ph-opt-all { border-bottom: 1px solid var(--line); border-radius: 11px 11px 0 0; margin-bottom: 2px; }
+.ph-check { color: var(--accent-ink); flex: none; }
+
+.ph-switching {
+  position: fixed; inset: 0; z-index: 200; display: grid; place-content: center; justify-items: center; gap: 14px;
+  background: color-mix(in srgb, var(--bg) 82%, transparent); backdrop-filter: blur(4px);
+  color: var(--ink); font-size: 15px; animation: pop 0.2s ease;
+}
+
+@media (max-width: 900px) {
+  .panel-header { position: static; padding: 10px 16px; min-height: 0; }
+  .ph-branch-btn { min-width: 0; }
+  .ph-menu { width: min(330px, calc(100vw - 24px)); }
+}
+@media (max-width: 520px) {
+  .ph-title b { font-size: 15px; }
+  .ph-branch-txt small { display: none; }
+  .ph-branch-txt b { max-width: 130px; }
+}
+
+/* Yapışık başlık masaüstünde 68px yer kaplar — sayfalardaki diğer sticky
+   öğeler (kaydet çubukları, önizleme sütunları) onun altına otursun. */
+@media (min-width: 901px) {
+  .content-panel, .ct-page { --sticky-top: 68px; }
+  .splash-preview-col, .notif-preview-col, .pv-side { top: 84px; }
+  .qr-body.has-side .qr-main { top: 68px; }
+}

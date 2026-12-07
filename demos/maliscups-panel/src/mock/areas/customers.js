@@ -1,7 +1,7 @@
 // Müşteriler & Operasyon — Kahve Dostları, Kullanıcılar, Öğrenci Doğrulama,
 // Seviye İndirimleri, Panel Kullanıcıları, QR ekranı.
 // Bkz. src/mock/index.js (alan modülü sözleşmesi).
-import { rng, uuidFrom, uuid, daysAgo, hoursAgo, minutesAgo, MockError, T } from "../util";
+import { rng, uuidFrom, uuid, daysAgo, hoursAgo, minutesAgo, MockError, T, OPEN_BRANCHES, currentBranch, BRANCH_FACTOR } from "../util";
 import { CUSTOMERS, STAFF, ADMIN } from "../customers";
 
 const r = rng(91021);
@@ -125,7 +125,7 @@ const staffProfiles = STAFF.map((s, i) => withFree({
   admin_sort_priority: 0,
   platform: i % 2 ? "android" : "ios",
   app_version: "2.4.1",
-  city: "İzmir",
+  city: "Hatay",
   created_at: daysAgo(400 - i * 30, 10),
   updated_at: daysAgo(i + 1, 14),
   last_seen_at: hoursAgo(i * 5 + 1),
@@ -137,7 +137,7 @@ const testProfile = withFree({
   member_code: "MC000001",
   first_name: "Kasa",
   last_name: "Test",
-  email: "test@maliscups.com",
+  email: "test@maliscupscoffee.com.tr",
   phone: null,
   role: "user",
   custom_role: null,
@@ -151,7 +151,7 @@ const testProfile = withFree({
   admin_sort_priority: 1,
   platform: "ios",
   app_version: "2.4.1",
-  city: "İzmir",
+  city: "Hatay",
   created_at: daysAgo(410, 9),
   updated_at: daysAgo(2, 11),
   last_seen_at: daysAgo(2, 11),
@@ -255,18 +255,38 @@ function hash(n) {
   x = Math.imul(x ^ (x >>> 13), 3266489909) >>> 0;
   return ((x ^ (x >>> 16)) >>> 0) / 4294967296;
 }
-function scansInHour(hourIdx) {
+// Şube karakterleri: hafta sonu çarpanı, saat profili kayması ve hacim (size/148).
+const BRANCH_PROFILE = {
+  deniz: { weekend: 1.3, morning: 1, evening: 1 },
+  antakya: { weekend: 1.2, morning: 1.1, evening: 1.1 },
+  meu: { weekend: 0.45, morning: 1.35, evening: 0.6 }, // üniversite: hafta içi, gündüz
+  carsi: { weekend: 1.15, morning: 0.9, evening: 1.2 },
+  cevlik: { weekend: 1.6, morning: 0.8, evening: 1.3 }, // sahil: hafta sonu, akşam
+  topbogazi: { weekend: 1.45, morning: 1.2, evening: 0.8 }, // yol üstü: sabah, hafta sonu
+};
+const ACTIVE_BRANCHES = currentBranch() ? [currentBranch()] : OPEN_BRANCHES;
+function branchScansInHour(b, bi, hourIdx) {
   const t = hourIdx * T.HOUR + TR;
   const d = new Date(t);
-  const w = HOUR_WEIGHT[d.getUTCHours()];
+  const hr = d.getUTCHours();
+  const w = HOUR_WEIGHT[hr];
   if (!w) return 0;
+  if (hourIdx * T.HOUR < Date.parse(b.opened)) return 0;
+  const pf = BRANCH_PROFILE[b.key] || BRANCH_PROFILE.deniz;
   const dayIdx = Math.floor(t / T.DAY);
   const dow = d.getUTCDay();
-  const dayMul = (dow === 0 || dow === 6 ? 1.3 : dow === 5 ? 1.15 : 1) * (0.85 + hash(dayIdx) * 0.3);
+  const seed = bi * 7919;
+  const dayMul = (dow === 0 || dow === 6 ? pf.weekend : dow === 5 ? 1.15 : 1) * (0.85 + hash(dayIdx + seed) * 0.3);
+  const hourMul = hr < 12 ? pf.morning : hr >= 18 ? pf.evening : 1;
   // Yavaş büyüme: geçmişte biraz daha az trafik.
   const ageDays = (Date.now() - hourIdx * T.HOUR) / T.DAY;
   const growth = Math.max(0.55, 1 - ageDays / 900);
-  return Math.round(w * dayMul * growth * (0.7 + hash(hourIdx) * 0.6));
+  return w * dayMul * hourMul * growth * (b.size / 148) * (0.7 + hash(hourIdx + seed) * 0.6);
+}
+function scansInHour(hourIdx) {
+  let sum = 0;
+  ACTIVE_BRANCHES.forEach((b) => { sum += branchScansInHour(b, OPEN_BRANCHES.indexOf(b), hourIdx); });
+  return Math.round(sum);
 }
 // Panelde simüle edilen canlı okutmalar (QR ekranı) — analize de yansır.
 const LIVE_SCANS = [];
@@ -298,7 +318,7 @@ function analyticsSummary({ p_from, p_to } = {}) {
   const free_given = Math.round(scans * (0.085 + seed * 0.02)) + live.filter((s) => s.redeem).length;
   const cards_completed = Math.round(scans * (0.08 + seed * 0.02)) + live.filter((s) => s.card).length;
   const base = CUSTOMERS.filter((c) => c.is_active).length;
-  const unique_users = Math.min(base, Math.max(scans ? 1 : 0, Math.round(base * (1 - Math.exp(-scans / 160)))));
+  const unique_users = Math.min(base, Math.max(scans ? 1 : 0, Math.round(base * (1 - Math.exp(-scans / (160 * BRANCH_FACTOR))))));
   const new_users = CUSTOMERS.filter((c) => {
     const t = +new Date(c.created_at);
     return t >= from && t < to;

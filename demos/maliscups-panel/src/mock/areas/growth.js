@@ -8,7 +8,7 @@
 //
 // Tablolar: notification_drafts, scheduled_notifications, admin_notifications,
 // push_campaigns (yalnız istatistik), campaigns, ai_reports.
-import { rng, uuidFrom, uuid, daysAgo, hoursAgo, minutesAgo, IMAGES, MENU, BUSINESS } from "../util";
+import { rng, uuidFrom, uuid, daysAgo, hoursAgo, minutesAgo, IMAGES, MENU, BUSINESS, BRANCH_FACTOR } from "../util";
 import { CUSTOMERS, STAFF, ADMIN } from "../customers";
 // Müşteriler alanının okutma modeli (analytics_summary onu kullanıyor) — grafik,
 // saatlik dağılım ve personel sayıları KPI kartlarıyla birebir tutarlı olsun.
@@ -545,7 +545,9 @@ function nextRuns(rule, n = 4, after = Date.now(), done = 0) {
 // ============================================================ içerik (Mali'scups ekibi)
 const R = rng(90210);
 const NOW = Date.now();
-const PUSH_TOTAL = { users: 118, reachable: 127, devices: 139, ios: 54, android: 85, denied: 9, disabled: 6 };
+const PUSH_TOTAL = Object.fromEntries(
+  Object.entries({ users: 118, reachable: 127, devices: 139, ios: 54, android: 85, denied: 9, disabled: 6 }).map(([k, v]) => [k, Math.round(v * BRANCH_FACTOR)])
+);
 const LEGACY = 7;
 const nowIso = () => new Date().toISOString();
 

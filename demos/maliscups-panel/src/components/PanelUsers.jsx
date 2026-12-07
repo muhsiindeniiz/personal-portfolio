@@ -625,7 +625,7 @@ function UserFormModal({ user, isSelf, onClose, onSaved, onRemove, onGone }) {
                   id="pu-email"
                   type="email"
                   autoComplete="off"
-                  placeholder="ornek@maliscups.com"
+                  placeholder="ornek@maliscupscoffee.com.tr"
                   value={email}
                   disabled={editing}
                   title={editing ? "E-posta değiştirilemez" : ""}

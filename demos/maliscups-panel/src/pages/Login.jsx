@@ -3,7 +3,7 @@ import { supabase } from "../lib/supabase";
 import { fetchPanelAccess } from "../lib/panelAccess";
 
 export default function Login({ onSuccess }) {
-  const [email, setEmail] = useState("yonetim@maliscups.com");
+  const [email, setEmail] = useState("yonetim@maliscupscoffee.com.tr");
   const [password, setPassword] = useState("demo1234");
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState(null); // { text, kind }

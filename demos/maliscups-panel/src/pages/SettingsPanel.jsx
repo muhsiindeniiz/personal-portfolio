@@ -1308,7 +1308,7 @@ export default function SettingsPanel() {
                     ) : isFirst ? (
                       <img
                         className="ob-phone-logo"
-                        src={`${import.meta.env.BASE_URL}maliscups-logo.png`}
+                        src={`${import.meta.env.BASE_URL}assets/malis-logo.png`}
                         alt="Mali'scups logosu"
                       />
                     ) : (

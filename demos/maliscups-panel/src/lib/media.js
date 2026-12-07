@@ -18,7 +18,7 @@
 import { supabase } from "./supabase";
 
 const MAX_W = 1080;
-const MEDIA_HOSTS = ["blob:", "https://content.maliscups.com/", "https://avatars.maliscups.com/"];
+const MEDIA_HOSTS = ["blob:", "https://content.maliscupscoffee.com.tr/", "https://avatars.maliscupscoffee.com.tr/"];
 
 export const isR2Url = (url) => typeof url === "string" && MEDIA_HOSTS.some((h) => url.startsWith(h));
 

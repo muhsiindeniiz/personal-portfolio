@@ -116,7 +116,7 @@ export default function AppRedirect() {
             içeriyor, bu yüzden ayrı bir <h1> başlık YOK. Tekrar eden metin
             kartı kalabalıklaştırır ve logonun etkisini zayıflatır. */}
         <img
-          src={`${import.meta.env.BASE_URL}maliscups-logo.png`}
+          src={`${import.meta.env.BASE_URL}assets/malis-logo.png`}
           alt="Mali'scups Coffee"
           style={S.logo}
           // Kare yuvarlak logo — yüklenmeden önce yer ayrılır,

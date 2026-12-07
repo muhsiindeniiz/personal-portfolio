@@ -92,22 +92,68 @@ export const IMAGES = {
   yolHikayesi: media("yol-hikayesi"),
 };
 export const IMAGE_LIST = Object.values(IMAGES);
-export const LOGO = asset("maliscups-logo.png");
+export const LOGO = asset("assets/malis-logo.png");
 
-/** İşletme bilgileri — tüm modüller buradan okur. */
+/** Şubeler (kaynak: maliscupscoffee.com.tr/subeler).
+ *  size: o şubenin üye sayısı / hacmi (demo verisi bununla ölçeklenir). */
+export const BRANCHES = [
+  { key: "deniz", name: "Deniz Şube", tag: "Genel Merkez", city: "Hatay", district: "Samandağ",
+    address: "Deniz Mah. Mehmet Aslan Cad. No: 212/A · Samandağ / Hatay", lat: 36.0817, lon: 35.9778, size: 252, opened: "2020-06-12" },
+  { key: "antakya", name: "Antakya Şube", tag: "Sam Frans Otel", city: "Hatay", district: "Antakya",
+    address: "Şehitler Mah. Kurtuluş Cd. · Antakya / Hatay", lat: 36.2025, lon: 36.1606, size: 228, opened: "2021-04-03" },
+  { key: "meu", name: "MEÜ Tıp Fakültesi Şube", city: "Mersin", district: "Yenişehir",
+    address: "Çiftlikköy Mah. Mimar Sinan Cad. Ekinci Akademi Ofis No:22 · Yenişehir / Mersin", lat: 36.7856, lon: 34.5294, size: 204, opened: "2023-09-18" },
+  { key: "carsi", name: "Çarşı Şube", city: "Mersin", district: "Akdeniz",
+    address: "Akdeniz / Mersin", lat: 36.8001, lon: 34.6327, size: 180, opened: "2024-05-25" },
+  { key: "cevlik", name: "Çevlik Şube", city: "Hatay", district: "Samandağ",
+    address: "Kapısuyu Mah. 7379 Sk. No: 4 · Samandağ / Hatay", lat: 36.1239, lon: 35.9268, size: 164, opened: "2022-06-01" },
+  { key: "topbogazi", name: "Topboğazı Şube", city: "Hatay", district: "Belen",
+    address: "Topboğazı Mevkii · Belen / Hatay", lat: 36.4936, lon: 36.2003, size: 148, opened: "2023-03-11" },
+  { key: "vatan", name: "Vatan Caddesi Şube", tag: "Yakında", city: "Mersin", district: "Mezitli",
+    address: "Vatan Cad. · Mezitli / Mersin", lat: 36.7531, lon: 34.5208, size: 0, soon: true },
+];
+export const OPEN_BRANCHES = BRANCHES.filter((b) => !b.soon);
+const BASE_SIZE = 148; // tek şube verisinin kalibre edildiği üye sayısı
+
+const BRANCH_KEY = "maliscups-demo-branch";
+/** Seçili şube anahtarı ya da "all" (Tüm Şubeler). Sayfa açılışında okunur. */
+export const CURRENT_BRANCH = (() => {
+  try {
+    const v = localStorage.getItem(BRANCH_KEY);
+    return OPEN_BRANCHES.some((b) => b.key === v) ? v : "all";
+  } catch {
+    return "all";
+  }
+})();
+export const currentBranch = () => OPEN_BRANCHES.find((b) => b.key === CURRENT_BRANCH) || null;
+/** Hacim çarpanı: tek şube verisi 148 üyeye göre kalibre; tüm şubeler = toplam. */
+export const BRANCH_FACTOR =
+  (currentBranch() ? currentBranch().size : OPEN_BRANCHES.reduce((a, b) => a + b.size, 0)) / BASE_SIZE;
+/** Şubeyi değiştir — demo verisi o şube için yeniden kurulur (sayfa yenilenir). */
+export function setBranch(key) {
+  try { localStorage.setItem(BRANCH_KEY, key); } catch { /* */ }
+  window.location.reload();
+}
+
+/** İşletme bilgileri — tüm modüller buradan okur (şube seçiliyse o şubenin konumu). */
+const HQ = BRANCHES[0];
+const SEL = currentBranch() || HQ;
 export const BUSINESS = {
   name: "Mali'scups Coffee",
   short: "Mali'scups",
   slogan: "Where ever you are",
-  domain: "maliscups.com",
-  email: "merhaba@maliscups.com",
-  phone: "+90 232 000 00 00",
+  domain: "maliscupscoffee.com.tr",
+  email: "info@maliscupscoffee.com.tr",
+  phone: "+90 532 061 32 22",
   instagram: "@maliscupscoffee",
-  city: "İzmir",
-  district: "Merkez",
-  address: "Merkez Şube · İzmir",
-  lat: 38.4351,
-  lon: 27.1428,
+  branch: currentBranch()?.name || "Tüm Şubeler",
+  city: SEL.city,
+  district: SEL.district,
+  address: SEL.address,
+  website: "https://maliscupscoffee.com.tr",
+  motto: "Kökleri Antakya'da, dalları dünyada.",
+  lat: SEL.lat,
+  lon: SEL.lon,
 };
 
 /** Kahve dükkânının menüsü (ürün adları içerikte tutarlı kullanılsın). */

@@ -161,6 +161,19 @@ const products = [
 
 const announcements = [
   {
+    id: "ann-vatan",
+    title: "Vatan Caddesi şubemiz çok yakında",
+    text: "Mersin Mezitli'de 7. şubemiz kapılarını açmaya hazırlanıyor. Kartındaki damgalar tüm şubelerde geçerli.",
+    icon: "megaphone",
+    title_en: "Our Vatan Avenue branch is coming soon",
+  },
+  {
+    id: "ann-meu",
+    title: "MEÜ Tıp Fakültesi şubesinde öğrenciye %15",
+    text: "Öğrenci doğrulamasını uygulamadan yap, MEÜ şubemizde her içecekte %15 indirim kazan.",
+    icon: "star",
+  },
+  {
     id: "ann-saat",
     title: "Yılbaşı çalışma saatleri",
     text: "31 Aralık'ta 08.00–01.00, 1 Ocak'ta 11.00–23.00 arası açığız.",
@@ -607,7 +620,7 @@ const POST_COMMENTS = {
   ],
   "her-yudumda-bir-yol-hikayesi": [
     "Yeni kapaklar gerçekten dökülmüyor, araba koltuğu teşekkür ediyor 😅",
-    "İzmir–Çeşme yolunda her hafta sonu durağım sizsiniz.",
+    "Antakya–Samandağ yolunda her hafta sonu durağım sizsiniz.",
   ],
   "kahvene-en-iyi-eslik-eden-tatlilar": [
     "San Sebastian + filtre kahve ikilisi gerçekten efsane.",

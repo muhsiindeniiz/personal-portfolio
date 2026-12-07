@@ -204,7 +204,7 @@ export default function Sidebar({ onLogout }) {
           {!open && badgeTotal > 0 && <span className="hamburger-dot" aria-hidden="true" />}
         </button>
         <span className="topbar-logo ms-brand">
-          <img src={`${import.meta.env.BASE_URL}maliscups-logo.png`} alt="" />
+          <img src={`${import.meta.env.BASE_URL}assets/malis-logo.png`} alt="" />
           <b>Mali'scups</b>
         </span>
         <span className="topbar-spacer" />
@@ -222,10 +222,10 @@ export default function Sidebar({ onLogout }) {
       <aside className={"sidebar" + (open ? " open" : "")}>
         <div className="sidebar-brand">
           <span className="sidebar-logo ms-brand">
-            <img src={`${import.meta.env.BASE_URL}maliscups-logo.png`} alt="Mali'scups Coffee" />
+            <img src={`${import.meta.env.BASE_URL}assets/malis-logo.png`} alt="Mali'scups Coffee" />
             <span><b>Mali'scups</b><small>Coffee · Yönetim</small></span>
           </span>
-          <img className="sidebar-logo-mini" src={`${import.meta.env.BASE_URL}maliscups-logo.png`} alt="Mali'scups" />
+          <img className="sidebar-logo-mini" src={`${import.meta.env.BASE_URL}assets/malis-logo.png`} alt="Mali'scups" />
         </div>
         {/* Daralt/genişlet — sidebar'ın sağ kenarına oturan yuvarlak tutamak
             (yalnız masaüstü). Ok, daraltılınca CSS ile döner. */}
