@@ -7,12 +7,21 @@ const nextConfig: NextConfig = {
     return [
       { source: "/tanitim", destination: "/tanitim/index.html" },
       { source: "/tanitim/:slug", destination: "/tanitim/:slug/index.html" },
+      // Mali'scups demo yönetim paneli (Vite SPA, demos/maliscups-panel).
+      // Statik dosyalar önce public/'ten servis edilir; geri kalan her yol
+      // (derin linkler) SPA'nın index.html'ine düşer.
+      { source: "/maliscups-panel", destination: "/maliscups-panel/index.html" },
+      { source: "/maliscups-panel/:path*", destination: "/maliscups-panel/index.html" },
     ];
   },
   async headers() {
     return [
       {
         source: "/tanitim/:path*",
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      },
+      {
+        source: "/maliscups-panel/:path*",
         headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
       },
       {
