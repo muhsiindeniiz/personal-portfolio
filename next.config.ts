@@ -24,6 +24,10 @@ const nextConfig: NextConfig = {
         headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
       },
       {
+        source: "/monarch-coffee/:path*",
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      },
+      {
         // Admin panel: never framed, cached, indexed or leaking referrers.
         source: "/admin/:path*",
         headers: [
