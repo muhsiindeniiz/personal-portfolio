@@ -630,7 +630,7 @@ const POST_COMMENTS = {
   ],
   "her-yudumda-bir-yol-hikayesi": [
     "Yeni kapaklar gerçekten dökülmüyor, araba koltuğu teşekkür ediyor 😅",
-    "Moda sahiline inmeden önce her hafta sonu durağım sizsiniz.",
+    "Çevlik sahiline inmeden önce her hafta sonu durağım sizsiniz.",
   ],
   "kahvene-en-iyi-eslik-eden-tatlilar": [
     "Frambuazlı Cheesecake + filtre kahve ikilisi gerçekten efsane.",

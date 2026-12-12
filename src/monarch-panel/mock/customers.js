@@ -33,7 +33,7 @@ function genBranch(branch, bi) {
   // Merkez (tek şube) orijinal tohumu kullanır.
   const r = rng(4747 + bi * 1009);
   const maxDays = Math.max(30, Math.round((Date.now() - Date.parse(branch.opened)) / 864e5));
-  const otherCity = branch.city === "İstanbul" ? "Kocaeli" : "İstanbul";
+  const otherCity = branch.city === "Hatay" ? "İskenderun" : "Hatay";
   const list = Array.from({ length: branch.size }, (_, i) => {
   const first = r.pick(FIRST);
   const last = r.pick(LAST);

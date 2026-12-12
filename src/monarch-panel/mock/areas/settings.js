@@ -324,7 +324,7 @@ const ACTIVATIONS = [];
   });
 });
 
-// Anlık hava (İstanbul, Aralık): yağmurlu, 11°C.
+// Anlık hava (Samandağ, Aralık): yağmurlu, 11°C.
 const WEATHER = {
   last: {
     fetched_at: minutesAgo(6),

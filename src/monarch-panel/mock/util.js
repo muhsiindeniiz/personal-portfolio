@@ -93,14 +93,11 @@ export const IMAGES = {
 export const IMAGE_LIST = Object.values(IMAGES);
 export const LOGO = asset("assets/logo.png");
 
-/** Şubeler.
- *  ⚠️ DEMO VERİSİ: Monarch Coffee'nin gerçek şube adresi/konumu henüz girilmedi —
- *  gerçek bilgiler gelince yalnızca bu dizi güncellenir (hava modülü lat/lon'u
- *  buradan okur). Tek açık şube olduğu için üst çubukta şube seçici gizlenir.
+/** Şubeler. Tek açık şube olduğu için üst çubukta şube seçici gizlenir.
  *  size: o şubenin üye sayısı / hacmi (demo verisi bununla ölçeklenir). */
 export const BRANCHES = [
-  { key: "merkez", name: "Merkez Şube", tag: "Genel Merkez", city: "İstanbul", district: "Kadıköy",
-    address: "Caferağa Mah. Moda Cad. · Kadıköy / İstanbul", lat: 40.9877, lon: 29.0262, size: 236, opened: "2023-05-20" },
+  { key: "merkez", name: "Samandağ Şube", tag: "Genel Merkez", city: "Hatay", district: "Samandağ",
+    address: "Deniz Mah. Mehmet Aslan Cd. No: 210/A · 31800 Samandağ / Hatay", lat: 36.0817, lon: 35.9778, size: 236, opened: "2023-05-20" },
 ];
 export const OPEN_BRANCHES = BRANCHES.filter((b) => !b.soon);
 const BASE_SIZE = 148; // tek şube verisinin kalibre edildiği üye sayısı
@@ -135,7 +132,7 @@ export const BUSINESS = {
   slogan: "Brewed with passion, served with love",
   domain: "monarchcoffee.com.tr",
   email: "info@monarchcoffee.com.tr",
-  phone: "+90 216 000 00 00",
+  phone: "+90 534 912 74 73",
   instagram: "@monarchcoffee.m",
   branch: currentBranch()?.name || "Tüm Şubeler",
   city: SEL.city,

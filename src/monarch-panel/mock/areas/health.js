@@ -1366,7 +1366,7 @@ function pushStats(p) {
     opened,
     opened_legacy: Math.round(opened * 0.04),
     scheduled_failures: days.length >= 4
-      ? [{ at: isoAt(timeIn(addDays(last, -3), r)), error: "OneSignal 400: Segment 'Öğrenciler - Kadıköy' bulunamadı", fail_streak: 2 }]
+      ? [{ at: isoAt(timeIn(addDays(last, -3), r)), error: "OneSignal 400: Segment 'Öğrenciler - Samandağ' bulunamadı", fail_streak: 2 }]
       : [],
     delivery_errors: [
       { source: "onesignal", error: "All included players are not subscribed", n: e1 },
