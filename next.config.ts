@@ -24,6 +24,10 @@ const nextConfig: NextConfig = {
         headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
       },
       {
+        source: "/lokko-chocolate-world/:path*",
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      },
+      {
         source: "/monarch-coffee/:path*",
         headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
       },
